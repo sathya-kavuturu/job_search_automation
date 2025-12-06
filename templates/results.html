@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Search Results</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            padding: 2rem;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .job-card {
+            background-color: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .job-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        .match-score {
+            font-weight: bold;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            color: #fff;
+        }
+
+        .score-high {
+            background-color: #28a745;
+        }
+
+        .score-med {
+            background-color: #ffc107;
+            color: #333;
+        }
+
+        .score-low {
+            background-color: #dc3545;
+        }
+
+        .job-details {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .analysis {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+        }
+
+        .cover-letter {
+            margin-top: 1rem;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            background-color: #fff;
+            white-space: pre-wrap;
+            display: none;
+        }
+
+        button.toggle-cl {
+            background: none;
+            border: none;
+            color: #007bff;
+            cursor: pointer;
+            padding: 0;
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 2rem;
+            color: #666;
+            text-decoration: none;
+        }
+    </style>
+    <script>
+        function toggleCoverLetter(id) {
+            var cl = document.getElementById('cl-' + id);
+            if (cl.style.display === 'none' || cl.style.display === '') {
+                cl.style.display = 'block';
+            } else {
+                cl.style.display = 'none';
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Job Search Results</h1>
+
+        {% if not jobs %}
+        <p style="text-align: center;">No jobs found matching your criteria.</p>
+        {% else %}
+        {% for job in jobs %}
+        <div class="job-card">
+            <div class="job-header">
+                <div>
+                    <div class="job-title">{{ job.title }}</div>
+                    <div class="job-details">{{ job.company }} - {{ job.location }}</div>
+                </div>
+                <div
+                    class="match-score {% if job.match_score >= 80 %}score-high{% elif job.match_score >= 50 %}score-med{% else %}score-low{% endif %}">
+                    {{ job.match_score }}% Match
+                </div>
+            </div>
+
+            <div class="analysis">
+                <strong>Analysis:</strong> {{ job.reasoning }}
+            </div>
+
+            <div style="margin-top: 1rem;">
+                <a href="{{ job.url }}" target="_blank" style="margin-right: 1rem;">View Job Post</a>
+                <button class="toggle-cl" onclick="toggleCoverLetter({{ loop.index }})">View Draft Cover Letter</button>
+            </div>
+
+            <div id="cl-{{ loop.index }}" class="cover-letter">
+                {{ job.cover_letter }}
+            </div>
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <a href="/" class="back-link">← Back to Search</a>
+    </div>
+</body>
+
+</html>

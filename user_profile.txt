@@ -1,0 +1,12 @@
+[Paste your resume or professional summary here]
+Experience:
+- 5 years of Python development
+- Experience with web scraping and automation
+- Familiar with AWS and Docker
+
+Education:
+- BS in Computer Science
+
+Skills:
+- Python, JavaScript, SQL
+- Flask, Django, React

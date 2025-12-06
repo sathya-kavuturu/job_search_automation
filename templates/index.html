@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Search Automation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #666;
+        }
+
+        input[type="text"],
+        input[type="file"],
+        select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 1rem;
+            color: #007bff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Job Search Automation</h1>
+        <form action="/analyze" method="post" enctype="multipart/form-data"
+            onsubmit="document.querySelector('.loading').style.display = 'block'">
+            <div class="form-group">
+                <label for="keywords">Job Keywords (e.g., Python Developer)</label>
+                <input type="text" id="keywords" name="keywords" required value="Python Developer">
+            </div>
+            <div class="form-group">
+                <label for="location">Location (e.g., Remote)</label>
+                <input type="text" id="location" name="location" required value="Remote">
+            </div>
+            <div class="form-group">
+                <label for="country">Country (for Indeed/Glassdoor)</label>
+                <select id="country" name="country">
+                    <option value="USA">USA</option>
+                    <option value="India" selected>India</option>
+                    <option value="UK">UK</option>
+                    <option value="Canada">Canada</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Job Portals</label>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <label style="display: inline-flex; align-items: center; font-weight: normal;">
+                        <input type="checkbox" name="sites" value="linkedin" checked
+                            style="width: auto; margin-right: 0.5rem;"> LinkedIn
+                    </label>
+                    <label style="display: inline-flex; align-items: center; font-weight: normal;">
+                        <input type="checkbox" name="sites" value="indeed" style="width: auto; margin-right: 0.5rem;">
+                        Indeed
+                    </label>
+                    <label style="display: inline-flex; align-items: center; font-weight: normal;">
+                        <input type="checkbox" name="sites" value="glassdoor"
+                            style="width: auto; margin-right: 0.5rem;"> Glassdoor
+                    </label>
+                    <label style="display: inline-flex; align-items: center; font-weight: normal;">
+                        <input type="checkbox" name="sites" value="zip_recruiter"
+                            style="width: auto; margin-right: 0.5rem;"> ZipRecruiter
+                    </label>
+                    <label style="display: inline-flex; align-items: center; font-weight: normal;">
+                        <input type="checkbox" name="sites" value="naukri" style="width: auto; margin-right: 0.5rem;">
+                        Naukri
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="provider">AI Provider</label>
+                <select id="provider" name="provider">
+                    <option value="openai">OpenAI (GPT-4o-mini)</option>
+                    <option value="perplexity">Perplexity (Sonar Pro)</option>
+                    <option value="groq">Groq (Llama 3.3 70B)</option>
+                    <option value="gemini">Gemini (Flash 1.5)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="resume">Upload Resume (PDF)</label>
+                <input type="file" id="resume" name="resume" accept=".pdf" required>
+            </div>
+            <button type="submit">Find Jobs</button>
+            <div class="loading">Searching and Analyzing... Please wait.</div>
+        </form>
+    </div>
+</body>
+
+</html>
